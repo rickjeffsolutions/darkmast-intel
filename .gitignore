@@ -1,0 +1,93 @@
+# darkmast-intel .gitignore
+# started this properly after reza almost pushed the prod stripe key. again.
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# virtualenvs — stop committing these javier
+venv/
+.venv/
+env/
+ENV/
+.env
+.env.local
+.env.*.local
+.env.production
+secrets.env
+creds.env
+
+# build / dist
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+wheels/
+
+# AIS feed dumps — these are HUGE and half of them are raw NMEA from the baltic test run
+# do NOT commit these. talked about this in standup three times
+data/raw/
+data/feeds/
+*.nmea
+*.ais
+*.aisraw
+ais_dump_*.json
+feed_archive/
+replay_cache/
+live_feed_*.bin
+vessel_snapshot_*.pkl
+
+# local scratch / notebooks
+scratch/
+notebooks/.ipynb_checkpoints/
+*.ipynb_checkpoints
+*.ipynb
+# wait actually we do want some notebooks, nevermind
+# TODO: figure out which ones to whitelist — ask priya before tuesday
+
+# coverage / test artifacts
+.coverage
+htmlcov/
+.tox/
+.pytest_cache/
+*.cover
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# logs — especially the mmsi resolver ones, they have vessel names in plaintext
+logs/
+*.log
+*.log.*
+debug_*.txt
+
+# certs & keys — merde, already had one incident
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+ssl/
+certs/local/
+
+# local config overrides
+config.local.yaml
+config.local.json
+local_settings.py
+
+# packaging
+MANIFEST
